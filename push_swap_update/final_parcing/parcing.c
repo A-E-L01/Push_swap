@@ -6,7 +6,7 @@
 /*   By: aboel-ma <aboel-ma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:18:19 by aboel-ma          #+#    #+#             */
-/*   Updated: 2026/12/02 18:06:18 by aboel-ma         ###   ########.fr       */
+/*   Updated: 2026/12/04 03:40:19 by aboel-ma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,10 @@ int	parse_args(int argc, char **argv)
 	t_stack	*stack_a;
 
 	flag = 0;
+	if (argc == 1)// ila kant khawiya
+	{
+		return (NULL);
+	}
 	if (check_args(argv, &flag) == 0)
 	{
 		return (0);

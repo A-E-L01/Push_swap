@@ -208,33 +208,35 @@ int	ft_strlcat(char *dst, const char *src, int size)
 	//printf("test9\n");
 	return (dst_len + src_len);
 }
-char	*ft_join(char **args, int argc, int flag)
+char	*ft_join(char **args, int argc/*, int flag*/)
 {
 	char	*str;
 	int		len;
-	int		tmp;
+	int		index;
 
-	tmp = flag;
+	//tmp = flag;
 	len = 0;
-	while (args[flag] != NULL)
+	index = 0;
+	while (args[index] != NULL)
 	{
-		len = len + ft_strlen(args[flag]);
-		flag++;
+		len = len + ft_strlen(args[index]);
+		index++;
 	}
 	//printf("[%d\n", len);
-	len = len + (argc - tmp);//
-	str = malloc(sizeof(char) * len);
+	len = len + argc;//
+	str = malloc(sizeof(char) * (len + 1));
 	if (str == NULL)
 		return (NULL);
-	flag = tmp;
-	ft_strlcpy(str, args[flag], len);
-	flag++;
+	//flag = tmp;
+	index = 0;
+	ft_strlcpy(str, args[index], len);
+	index++;
 	ft_strlcat(str, " ", len);
-	while (args[flag] != NULL)// args[index] != null  //flag < ar
+	while (args[index] != NULL)// args[index] != null  //flag < ar
 	{
-		ft_strlcat(str, args[flag], len);
+		ft_strlcat(str, args[index], len);
 		ft_strlcat(str, " ", len);
-		flag++;
+		index++;
 	}
 	//printf("test10\n");
 	return (str);
@@ -493,16 +495,23 @@ int	parse_args(int argc, char **argv)
 {
 	int		flag;
 	char	*str;
+	char	**av;
 	t_stack	*stack_a;
 
 	flag = 0;
+	// if (check_args(argv, &flag) == 0)
+	// {
+	// 	return (0);
+	// }
+	str = ft_change_whitespaces(ft_join(argv, argc/*, flag*/));
+	av = ft_split(str, ' ');
 	if (check_args(argv, &flag) == 0)
 	{
-		return (0);
+		return (0);// 0 null
 	}
-	str = ft_change_whitespaces(ft_join(argv, argc, flag));
-	stack_a = create_stack(ft_split(str, ' '));
-	if (stack_a == NULL)
+	//if (flag == 0)
+	stack_a = create_stack(&av[flag]);
+	if (stack_a == NULL)// 3lach
 		return (0);
 	if (check_double(stack_a) == 0)
 		return (0);
@@ -541,6 +550,9 @@ int	main(void)
 	char	*args9[] = {
 		"./a.out", "-10", "", "+20", "30", NULL
 	};
+	char	*args10[] = {
+		"./a.out","0", "2", "6", "5", "4", "8", "9", "72", "443", "3333", "552", "2352", "235235", "23", "0", "-11", "-2", "-100", "-10000", "-799879", NULL
+	};
 
 	printf("TEST 0: ");
 	printf("Result = %d\n", parse_args(6, args0));
@@ -572,6 +584,8 @@ int	main(void)
 	printf("TEST 9: ");
 	printf("Result = %d\n", parse_args(5, args9));
 
+	printf("TEST 10: ");
+	printf("Result = %d\n", parse_args(20, args10));
 
 	return (0);
 }

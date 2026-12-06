@@ -6,7 +6,7 @@
 /*   By: aboel-ma <aboel-ma@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:23:40 by aboel-ma          #+#    #+#             */
-/*   Updated: 2026/12/02 17:55:08 by aboel-ma         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:04:01 by aboel-ma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ typedef struct s_stack
 int		ft_strlen(const char *s);
 int		check_flags(char **args);
 int		check_args(char **args, int *flag);
-char	*ft_join(char **args, int argc, int flag);
+char	*ft_join(char **args, int argc/*, int flag*/);
 char	*ft_change_whitespaces(char *str);
 char	**ft_split(char const *s, char c);
 long	ft_atol(const char *nptr);
